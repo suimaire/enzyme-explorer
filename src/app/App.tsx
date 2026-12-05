@@ -48,21 +48,21 @@ function AppContent() {
       <header className={`site-header${current === 'regulation' ? ' regulation-shell' : ''}`}>
         <div>
           <nav className="breadcrumb" aria-label="현재 위치">
-            <a href={`${PORTAL_URL}#molecular`}>분자와 생화학 탐구</a>
+            <a href={`${PORTAL_URL}#molecular`}>분자 · 생화학 탐구</a>
           </nav>
           <h1>효소 촉매와 반응속도론 탐색기</h1>
-          <p>효소는 어떻게 반응을 빠르게 할까요? 에너지 그림, 3D 구조, 측정 그래프에서 단서를 찾아보세요.</p>
+          <p>효소가 반응을 빠르게 만드는 원리를 에너지 그림, 3D 구조, 측정 그래프로 차례로 확인합니다.</p>
         </div>
-        <a className="portal-link" href={PORTAL_URL} aria-label="수업 자료실로 돌아가기">
-          <span className="portal-label-full">← 수업 자료실</span>
-          <span className="portal-label-short">← 자료실</span>
+        <a className="portal-link" href={PORTAL_URL} aria-label="메인 포털로 돌아가기">
+          <span className="portal-label-full">← 메인 포털</span>
+          <span className="portal-label-short">← 포털</span>
         </a>
       </header>
 
       <ModuleNavigation current={current} navigate={navigate} />
 
       <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-        {referenceSection ? '' : `${entry.title} 페이지로 이동했어요.`}
+        {referenceSection ? '' : `${entry.title} 페이지로 이동했습니다.`}
       </p>
       <main id="main-content" ref={main} tabIndex={-1} aria-label={`${entry.title} 본문`}>
 
@@ -73,14 +73,14 @@ function AppContent() {
         <Suspense
           fallback={
             <div className="module">
-              <p>PDB 2CBA 구조를 불러오고 있어요.</p>
+              <p>PDB 2CBA 구조를 불러오는 중…</p>
             </div>
           }
         >
           <LearningModuleScope module="carbonicAnhydrase"><CarbonicAnhydraseLab /></LearningModuleScope>
         </Suspense>
       ) : null}
-      {current === 'regulation' ? <Suspense fallback={<div className="module"><p>효소 조절 탐구를 열고 있어요.</p></div>}><LearningModuleScope module="regulation"><HormonalRegulation /></LearningModuleScope></Suspense> : null}
+      {current === 'regulation' ? <Suspense fallback={<div className="module"><p>효소 조절 모듈을 불러오는 중…</p></div>}><LearningModuleScope module="regulation"><HormonalRegulation /></LearningModuleScope></Suspense> : null}
       {current === 'inhibition' ? <ComingSoon id={current} /> : null}
       {current === 'model-notes' ? <ModelNotes section={referenceSection} onReturn={returnToModule} /> : null}
       </main>

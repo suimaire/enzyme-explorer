@@ -104,7 +104,7 @@ try {
       pass(await page.locator('footer > span').first().innerText() === 'Enzyme Explorer · 효소의 촉매 작용, 반응속도론과 조절', `${id} ${width}: footer scope`);
       pass(await page.locator('.module-planned').count() === 1 && await page.getByTestId('nav-inhibition').locator('.module-planned').innerText() === '예정', `${id} ${width}: only 04 has planned badge`);
       if (id === 'start') {
-        pass(await page.getByTestId('card-regulation').innerText().then(t => t.includes('바로 시작할 수 있어요')), `${width}: Start 05 ready`);
+        pass(await page.getByTestId('card-regulation').innerText().then(t => t.includes('현재 이용 가능')), `${width}: Start 05 ready`);
         pass(await page.locator('.start-planned').innerText().then(t => t.includes('04') && !t.includes('05')), `${width}: Start 04 planned`);
       }
       if (id === 'model-notes') pass(await page.locator('.notes-toc a').count() >= 4, `${width}: Reference TOC`);

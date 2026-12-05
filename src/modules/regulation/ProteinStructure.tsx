@@ -44,7 +44,7 @@ export function ProteinStructure({result, step}: {result: RegulationResult | nul
       <p><b>이 구조에서 직접 확인하지 않음</b><br/>× N-terminal regulatory Ser의 phosphorylation<br/>× phosphorylation 전후의 실제 atomic motion</p>
       <p>실험 좌표는 고정되어 있습니다. 활성 범례와 Ser 개념도는 교육용 regulation overlay입니다.</p>
     </details>
-    <div className="reg-structure-tools"><button type="button" onClick={() => fit(focus)}>선택 범위 맞춤</button><span className="small">끌거나 방향키로 돌려요. 휠이나 + / −로 크기를 바꿔요.</span></div>
+    <div className="reg-structure-tools"><button type="button" onClick={() => fit(focus)}>선택 범위 맞춤</button><span className="small">드래그 회전 · 휠 확대 · 키보드 방향 키 / + / −</span></div>
     <p className="reg-picked">{picked ? `선택: ${picked.chain === 'C' ? '대칭 사슬 C' : '사슬 A'} ${picked.resName} · canonical ${canonicalNumber(picked.resSeq)} / auth ${picked.resSeq} / label ${labelNumber(picked.resSeq)}` : '색은 기능 영역을 구분합니다. 잔기를 누르면 세 가지 번호를 확인합니다.'}</p>
     <p className="small">호르몬 선택은 실험 좌표를 바꾸지 않습니다. WebGL 미지원 시 조절 경로 탭을 이용하세요.</p>
   </div>;

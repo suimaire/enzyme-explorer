@@ -72,7 +72,7 @@ export function InitialVelocityPanel({
           효소 시료 X를 일정한 농도로 사용합니다. 기질 농도에 따른 초기 속도를 관찰하고, 03B에서 모델 곡선과 비교합니다.
         </p>
         <p className="small" data-testid="virtual-measurement-note">
-          모형으로 계산한 가상 측정값이에요. 무작위 측정 오차는 없어요. 같은 조건에서 여러 번 측정해도 점은 1개만 남아요.
+          실험 원자료가 아닌 모델 계산 기반 가상 측정입니다. 무작위 측정 오차 없이, 동일 조건은 1개 측정점으로 관리합니다.
         </p>
         <p className="small flow-note" data-testid="velocity-flow">
           반응 진행 곡선 → 초기 구간의 기울기 → 초기 속도 v₀ → v₀ 대 [S] 그래프(03B)
@@ -126,7 +126,7 @@ export function InitialVelocityPanel({
         ) : (
           <p className="placeholder-note">초기 기질 농도 [S]₀를 고르고 반응을 시작하면 반응 진행 곡선(progress curve)이 그려집니다.</p>
         )}
-        <SectionJumpButton targetId="initial-controls">측정 조건으로 돌아가기 ↑</SectionJumpButton>
+        <SectionJumpButton targetId="initial-controls">측정 조작으로 돌아가기 ↑</SectionJumpButton>
         <SectionJumpButton targetId="initial-measurements">모은 측정값에서 확인 ↓</SectionJumpButton>
       </section>
 
@@ -171,7 +171,7 @@ export function InitialVelocityPanel({
               </tbody>
             </table>
           ) : (
-            <p className="small">반응을 시작하고 ‘초기 속도 측정’을 눌러 보세요.</p>
+            <p className="small">아직 측정값이 없습니다.</p>
           )}
           <p className="small">
             측정값은 자동으로 03B의 Michaelis–Menten 그래프(v₀ 대 [S])로 보내져 마름모로 표시됩니다.
@@ -196,7 +196,7 @@ export function InitialVelocityPanel({
             ]}
             hint="예측을 확정한 뒤 반응을 시작해 비교해 보세요."
           />
-          <SectionJumpButton targetId="initial-controls">측정 조건으로 돌아가기 ↑</SectionJumpButton>
+          <SectionJumpButton targetId="initial-controls">측정 조작으로 돌아가기 ↑</SectionJumpButton>
         </div>
       </section>
 

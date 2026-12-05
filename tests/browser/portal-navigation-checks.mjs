@@ -11,7 +11,7 @@ const channel = process.env.UX_BROWSER_CHANNEL ?? 'chrome';
 const out = resolve(process.env.UX_PORTAL_OUT ?? 'docs/portal-navigation-verification');
 const runName = process.env.UX_RUN_NAME ?? channel;
 const portalURL = 'https://suimaire.github.io/';
-const portalName = '수업 자료실로 돌아가기';
+const portalName = '메인 포털로 돌아가기';
 const routes = ['start', 'reaction-energy', 'carbonic-anhydrase', 'kinetics', 'inhibition', 'regulation', 'model-notes'];
 const viewports = [[1600, 900], [1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844]];
 const checks = [], matrix = [], keyboard = [], navigation = [], messages = [];
@@ -74,7 +74,7 @@ try {
       const label = `${route} ${width}×${height}`;
       pass(await portal.count() === 1 && await portal.isVisible(), `${label}: named semantic portal link visible`);
       pass(g.href === portalURL && g.target === null, `${label}: exact absolute URL, default same tab`);
-      pass(g.portalText === (width <= 800 ? '← 자료실' : '← 수업 자료실'), `${label}: expected responsive wording`);
+      pass(g.portalText === (width <= 800 ? '← 포털' : '← 메인 포털'), `${label}: expected responsive wording`);
       pass(g.portal.height >= 44, `${label}: 44px touch target`);
       pass(g.portal.top >= 0 && g.portal.bottom <= height, `${label}: portal visible in viewport`);
       pass(g.portal.left >= g.header.left && g.portal.right <= g.header.right && g.portal.bottom <= g.header.bottom && !g.portalClipped, `${label}: portal fully within header`);

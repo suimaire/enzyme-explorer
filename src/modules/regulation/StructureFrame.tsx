@@ -39,6 +39,6 @@ export function StructureFrame({controls, children}: {controls: ReactNode; child
       <button ref={toggle} type="button" className="reg-expand" aria-expanded={expanded} onClick={() => changeExpanded(!expanded)}>{expanded ? '닫기' : '크게 보기'}</button>
     </div>
     {children}
-    <p className="reg-focus-caption">끌거나 방향키로 돌려요. 휠이나 + / −로 크기를 바꿔요.<br/>고정된 실험 좌표예요. Ser33과 인산화 전후 원자의 실제 움직임은 이 구조에서 직접 볼 수 없어요.</p>
+    <p className="reg-focus-caption">드래그 회전 · 휠 확대 · 방향 키 / + / −<br/>고정된 실험 좌표 · Ser33과 phosphorylation 전후의 실제 atomic motion은 이 구조에서 직접 확인하지 않습니다.</p>
   </dialog>;
 }

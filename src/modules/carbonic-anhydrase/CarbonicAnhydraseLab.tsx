@@ -56,14 +56,14 @@ export function CarbonicAnhydraseLab() {
     return (
       <div className="module">
         <p role="alert">
-          PDB {STRUCTURE_SOURCE.pdbId} 구조를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.
+          PDB {STRUCTURE_SOURCE.pdbId} 구조를 불러오지 못했습니다. ({error})
         </p>
       </div>
     );
   if (!model)
     return (
       <div className="module">
-        <p>PDB {STRUCTURE_SOURCE.pdbId} 구조를 불러오고 있어요.</p>
+        <p>PDB {STRUCTURE_SOURCE.pdbId} 구조를 불러오는 중…</p>
       </div>
     );
   return <Lab model={model} />;
@@ -233,12 +233,12 @@ function Lab({model}: {model: Model}) {
               활성 부위로 이동
             </button>
             <button type="button" onClick={() => focus('overview')} data-testid="reset-camera">
-              처음 시점으로
+              카메라 초기화
             </button>
           </div>
           <p className="small">
-            끌어서 돌리고 휠이나 손가락 2개로 크기를 바꿔 보세요. 잔기를 누르면 Zn²⁺까지의 거리가
-            보여요. 키보드로 3D 화면을 선택하면 방향키로 돌리고 + / −로 크기를 바꿀 수 있어요.
+            드래그하여 회전하고, 스크롤하거나 두 손가락으로 확대·축소합니다. 잔기를 클릭하면 선택되고 Zn²⁺까지의 거리가
+            측정됩니다. 3D 화면에 키보드 초점이 있을 때는 방향키로 회전하고 + / − 키로 확대·축소할 수 있습니다.
           </p>
         </section>
 
@@ -284,7 +284,7 @@ function Lab({model}: {model: Model}) {
                 <strong>Zn²⁺ 이온</strong>을 선택했습니다. 주변 잔기를 선택하면 Zn²⁺까지의 거리를 측정합니다.
               </>
             ) : (
-              '잔기의 [찾기]를 누르거나 3D 구조에서 리본이나 곁사슬을 눌러 보세요. Zn²⁺까지의 거리가 보여요.'
+              '선택한 잔기가 없습니다. [찾기] 버튼을 누르거나 리본·곁사슬을 클릭하면 Zn²⁺까지의 거리를 측정합니다.'
             )}
           </p>
           {canReturn && selected !== null ? (
@@ -395,7 +395,7 @@ function Lab({model}: {model: Model}) {
                   </button>
                   {!allJudged ? (
                     <p className="small">
-                      잔기 {site.histidines.length}개에 각각 ‘예’ 또는 ‘아니오’를 골라 주세요. (
+                      {site.histidines.length}개 잔기 모두에 예/아니오를 고르면 확정할 수 있습니다. (
                       {judgements.size}/{site.histidines.length})
                     </p>
                   ) : null}
@@ -682,7 +682,7 @@ function Lab({model}: {model: Model}) {
                 </p>
               </>
             ) : (
-              <p className="gate-note">2단계에서 직접 배위 여부를 판단하고 확정해 주세요. 여기서 측정값을 모아 볼 수 있어요.</p>
+              <p className="gate-note">2단계에서 직접 배위 여부를 판단하고 확정하면 측정한 요약이 여기에 표시됩니다.</p>
             )}
           </div>
         </section>

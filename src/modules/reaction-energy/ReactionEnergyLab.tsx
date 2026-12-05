@@ -148,7 +148,7 @@ export function ReactionEnergyLab() {
               disabled={!openingLocked}
             />
             {openingLocked ? <p className="small mobile-experiment-helper" data-testid="catalyst-prerequisite-complete">✓ 예측 확정됨</p> : <>
-              <p className="gate-note">첫 번째 예측을 확정하면 효소를 넣을 수 있어요.</p>
+              <p className="gate-note">효소를 넣기 전에 첫 번째 예측을 먼저 확정하세요.</p>
               <SectionJumpButton targetId="energy-prediction">예측으로 이동 ↓</SectionJumpButton>
             </>}
             <Slider
@@ -197,7 +197,7 @@ export function ReactionEnergyLab() {
               반응물·생성물의 에너지 수준
             </li>
           </ul>
-          <SectionJumpButton targetId="energy-controls">에너지 설정으로 돌아가기 ↑</SectionJumpButton>
+          <SectionJumpButton targetId="energy-controls">조작으로 돌아가기 ↑</SectionJumpButton>
         </section>
 
         <section className="inquiry" aria-label="질문과 관찰 결과">
@@ -212,9 +212,9 @@ export function ReactionEnergyLab() {
                 {id: 'no', label: '아니다'},
                 {id: 'unknown', label: '이 정보만으로는 알 수 없다'},
               ]}
-              hint="그림을 바꾸기 전에 결과를 예상해 보세요."
+              hint="다이어그램을 조작하기 전에 먼저 정하세요."
             />
-            {openingLocked ? <SectionJumpButton targetId="energy-catalyst">효소 설정으로 돌아가기 ↑</SectionJumpButton> : null}
+            {openingLocked ? <SectionJumpButton targetId="energy-catalyst">촉매 조작으로 돌아가기 ↑</SectionJumpButton> : null}
           </div>
 
           <div className="readout" data-testid="energy-readout">
@@ -295,8 +295,8 @@ export function ReactionEnergyLab() {
           gate={enzymeSeen && predictions.allLocked(followUps)}
           gateMessage={
             enzymeSeen
-              ? '위에서 예측 4개를 모두 확정하면 설명이 열려요.'
-              : '첫 번째 예측을 확정하고 효소를 ‘있음’으로 바꾼 뒤, 새로 나오는 질문 4개에 답해 보세요.'
+              ? '위의 네 가지 예측을 모두 확정하면 설명을 볼 수 있습니다.'
+              : '첫 번째 예측을 확정하고 효소를 ‘있음’으로 바꾼 뒤, 새로 나타나는 네 가지 질문에 답하세요.'
           }
         >
           <p>

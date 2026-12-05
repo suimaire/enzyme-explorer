@@ -112,9 +112,9 @@ describe('UX-005 measurement meaning near the controls', () => {
   it('states model origin, no random error, and one point per condition before a run', () => {
     const html = renderKinetics(createLearningSession());
     expect(html).toContain('data-testid="virtual-measurement-note"');
-    expect(html).toContain('모형으로 계산한 가상 측정값');
-    expect(html).toContain('무작위 측정 오차는 없어요');
-    expect(html).toContain('같은 조건에서 여러 번 측정해도 점은 1개만 남아요');
+    expect(html).toContain('실험 원자료가 아닌 모델 계산 기반 가상 측정');
+    expect(html).toContain('무작위 측정 오차 없이');
+    expect(html).toContain('동일 조건은 1개 측정점');
     expect(html).toContain('aria-live="polite" data-testid="measurement-status"');
     const comparison = mmSession();
     comparison.set('kinetics', 'assays', [{initialSubstrate: 50, initialVelocity: 40, parameters: {...KINETICS_PREPARATION}}]);

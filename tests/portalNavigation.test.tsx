@@ -11,12 +11,12 @@ describe('header portal navigation', () => {
     const html = renderToStaticMarkup(<App />);
     const header = html.match(/<header\b[\s\S]*?<\/header>/)![0];
     const anchors = header.match(/<a\b[\s\S]*?<\/a>/g)!;
-    const portal = anchors.filter(a => a.includes('aria-label="수업 자료실로 돌아가기"'));
+    const portal = anchors.filter(a => a.includes('aria-label="메인 포털로 돌아가기"'));
     expect(anchors).toHaveLength(2);
     expect(portal).toHaveLength(1);
     expect(portal[0]).toContain('href="https://suimaire.github.io/"');
-    expect(portal[0]).toContain('aria-label="수업 자료실로 돌아가기"');
-    expect(portal[0]).toContain('← 수업 자료실');
+    expect(portal[0]).toContain('aria-label="메인 포털로 돌아가기"');
+    expect(portal[0]).toContain('← 메인 포털');
     expect(portal[0]).not.toMatch(/\btarget=|\brole="button"|\btabindex=/);
     expect(html.match(/href="https:\/\/suimaire\.github\.io\/"/g)).toHaveLength(1);
 
@@ -36,8 +36,8 @@ describe('header portal navigation', () => {
     expect(html.startsWith('<a class="skip-link"')).toBe(true);
     expect(links[0]).toContain('href="#main-content"');
     expect(links[0]).toContain('본문으로 건너뛰기');
-    expect(links[1]).toContain('분자와 생화학 탐구');
-    expect(links[2]).toContain('aria-label="수업 자료실로 돌아가기"');
+    expect(links[1]).toContain('분자 · 생화학 탐구');
+    expect(links[2]).toContain('aria-label="메인 포털로 돌아가기"');
     expect(links[3]).toContain('href="#/start"');
   });
 });

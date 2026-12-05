@@ -6,7 +6,7 @@ export function ModuleHeader({
   id,
   tag,
   onReset,
-  resetLabel = '이 탐구 다시 시작',
+  resetLabel = '이 모듈 초기화',
 }: {
   id: ModuleId;
   tag?: React.ReactNode;

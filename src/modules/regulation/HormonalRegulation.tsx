@@ -76,11 +76,11 @@ export function HormonalRegulation() {
         <Segmented label="관찰 보기" value={view} options={views} onChange={v => {if (v === 'structure') setStructureVisited(true); dispatch({type: 'view', view: v}); setTrace(false);}} />
         <ol className="reg-steps" aria-label="설명 단계">{STEPS.map((s, i) => <li key={s} aria-current={step === i + 1 ? 'step' : undefined} data-reached={step >= i + 1}><span>{i + 1}</span><small>{s}</small></li>)}</ol>
         <div className="reg-observation">
-          {structureVisited && <div hidden={view !== 'structure'}><Suspense fallback={<p>실험 구조를 불러오고 있어요.</p>}><ProteinStructure result={result} step={step} /></Suspense></div>}
+          {structureVisited && <div hidden={view !== 'structure'}><Suspense fallback={<p>로컬 실험 구조를 불러오는 중…</p>}><ProteinStructure result={result} step={step} /></Suspense></div>}
           {view === 'structure' ? <StructureResults result={result} step={step} clamped={clamped} onPathway={() => dispatch({type: 'view', view: 'pathway'})} /> : view === 'intervention' ? <div className="reg-intervention">
             <h4>F-2,6-BP만 바꾸면?</h4>
             {!compared ? <div className="reg-intervention-locked"><strong>두 호르몬의 5단계까지 먼저 관찰하세요.</strong><p>비교 후 낮음/높음 고정이 열립니다.</p><button type="button" onClick={() => dispatch({type: 'view', view: 'pathway'})}>조절 경로로 돌아가기</button></div> : <>
-              <p>인과 관계를 탐구하는 모델 조작입니다. 실제 약물 처치나 실험 절차를 나타내지는 않아요.</p>
+              <p>인과 관계를 탐구하는 모델 조작입니다. 실제 약물 처치나 실험 protocol이 아닙니다.</p>
               <div className="reg-inline-buttons" role="group" aria-label="F-2,6-BP 가상 개입">
                 <button type="button" disabled={step < 5} aria-pressed={clamped && control.level === 'low'} onClick={() => dispatch({type: 'control', control: {mode: 'clamped', level: 'low'}})}>낮게 고정</button>
                 <button type="button" disabled={step < 5} aria-pressed={clamped && control.level === 'high'} onClick={() => dispatch({type: 'control', control: {mode: 'clamped', level: 'high'}})}>높게 고정</button>

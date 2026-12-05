@@ -33,7 +33,7 @@ describe('UX-008 local experiment navigation', () => {
     const html = energyHtml(session);
     expect(html).not.toContain('예측으로 이동 ↓');
     expect(html).toContain('✓ 예측 확정됨');
-    expect(html).toContain('효소 설정으로 돌아가기 ↑');
+    expect(html).toContain('촉매 조작으로 돌아가기 ↑');
   });
   it('uses the same ΔG and guarded forward/reverse values in compact and full observations', () => {
     const session = createLearningSession();
@@ -58,7 +58,7 @@ describe('UX-008 local experiment navigation', () => {
     expect(compactReadout(html, 'initial-compact-readout')).toContain('50 µM');
     expect(compactReadout(html, 'initial-compact-readout')).toContain('40.0 nM·s⁻¹');
     expect(html).toContain('모델 계산 기반');
-    expect(html).toContain('같은 조건에서 여러 번 측정해도 점은 1개만 남아요');
+    expect(html).toContain('동일 조건은 1개 측정점');
     expect(html).toContain('aria-controls="initial-graph"');
     expect(html).toContain('aria-controls="initial-measurements"');
     expect((html.match(/data-testid="measure-v0"/g) ?? []).length).toBe(1);
