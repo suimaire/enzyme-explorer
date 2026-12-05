@@ -20,9 +20,9 @@ describe('Start module discovery (UX-011)', () => {
     expect(html.indexOf('class="start-flow"')).toBeLessThan(html.indexOf('class="start-explore"'));
     expect(html.indexOf('class="start-explore"')).toBeLessThan(html.indexOf('class="start-planned"'));
     expect(exploration(html)).toContain('더 탐구해 보기');
-    expect(exploration(html)).toContain('다른 모듈을 완료하지 않아도 지금 시작할 수 있습니다.');
+    expect(exploration(html)).toContain('기본 학습을 마치기 전에도 심화 탐구를 시작할 수 있어요.');
     expect(exploration(html)).not.toMatch(/04|효소 저해|순서대로 진행|완료해야|잠금/);
-    expect(html).toContain('01 → 02 → 03 순서로 진행하는 것을 권장합니다.');
+    expect(html).toContain('01 에너지 → 02 활성 부위 화학 → 03 반응속도론 순서로 살펴보세요.');
   });
 
   it('introduces the current liver PFKFB1 L-form scope without promising quantitative outputs', () => {
@@ -32,7 +32,7 @@ describe('Start module discovery (UX-011)', () => {
 
   it('shows the ready module as usable with a start CTA and no planned badge', () => {
     expect(registry.moduleEntry('regulation').status).toBe('ready');
-    expect(exploration()).toContain('현재 이용 가능');
+    expect(exploration()).toContain('바로 시작할 수 있어요');
     expect(exploration()).toContain('학습 시작');
     expect(exploration()).not.toMatch(/예정|준비 중|곧 공개|disabled/);
   });
@@ -46,7 +46,7 @@ describe('Start module discovery (UX-011)', () => {
     expect(registry.moduleEntry('inhibition').status).toBe('planned');
     const planned = render().match(/<section class="start-planned"[\s\S]*?<\/section>/)![0];
     for (const text of ['준비 중', '04', '효소 저해', 'Enzyme II에서 다룰 예정']) expect(planned).toContain(text);
-    expect(planned).not.toMatch(/<a\b|<button\b|05|효소 조절|현재 이용 가능/);
+    expect(planned).not.toMatch(/<a\b|<button\b|05|효소 조절|바로 시작할 수 있어요/);
   });
 
   it('provides one focusable link with module identity, CTA and a description', () => {

@@ -34,14 +34,14 @@ async function runChecks() {
   const entry = moduleEntry('regulation');
   let card = testId<HTMLAnchorElement>('card-regulation');
   assert(card.tagName === 'A' && card.getAttribute('href') === hashFor(entry.id), '05 has a semantic link to the registry route');
-  assert(card.textContent?.includes('현재 이용 가능') && card.textContent.includes('학습 시작'), '05 is visibly usable');
+  assert(card.textContent?.includes('바로 시작할 수 있어요') && card.textContent.includes('학습 시작'), '05 is visibly usable');
   assert(document.querySelectorAll('.card-grid .module-card').length === 3, '01/02/03 basic cards retained');
   assert(document.querySelector('.start-planned')?.textContent?.includes('04') && moduleEntry('inhibition').status === 'planned', '04 remains planned');
   assert(!document.querySelector('.start-planned a, .start-planned button'), '04 announcement is non-interactive');
   const label = card.getAttribute('aria-labelledby')!.split(' ').map(id => document.getElementById(id)?.textContent).join(' ');
   assert(label.includes(entry.number!) && label.includes(entry.title) && label.includes('학습 시작'), '05 accessible name identifies the module and action');
   assert(card.tabIndex === 0 && !card.querySelector('a, button, input, [tabindex]'), '05 has a single keyboard stop');
-  assert(document.querySelector('.start-explore')?.textContent?.includes('다른 모듈을 완료하지 않아도'), '05 states optional access without prerequisites');
+  assert(document.querySelector('.start-explore')?.textContent?.includes('기본 학습을 마치기 전에도'), '05 states optional access without prerequisites');
   card.focus(); assert(document.activeElement === card, '05 link accepts keyboard focus');
   card.click(); await until(() => testId('reg-prediction'), '05 lazy load');
   assert(location.hash === hashFor(entry.id) && document.title === pageTitle(entry.id), 'Start CTA opens 05 with the existing route title');

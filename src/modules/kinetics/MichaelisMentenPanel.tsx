@@ -391,7 +391,7 @@ export function MichaelisMentenPanel({
             <Reveal
               testId="enzyme-explanation"
               gate={predictions.allLocked(['enzymeVmax', 'enzymeKm', 'enzymeV0']) && baseline !== null}
-              gateMessage="세 가지 예측을 모두 확정하고 [E]T 2배로 늘리기를 누르면 설명을 볼 수 있습니다."
+              gateMessage="예측 3개를 모두 확정하고 [E]T 2배로 늘리기를 누르면 설명을 볼 수 있습니다."
             >
               <p>
                 <strong>Vmax는 2배가 되었습니다.</strong> Vmax = kcat·[E]T이고 [E]T만 바뀌었기 때문입니다.{' '}

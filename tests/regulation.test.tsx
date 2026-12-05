@@ -169,7 +169,7 @@ describe('disclosure and biochemical semantics', () => {
     expect(html).not.toContain('data-testid="reg-results"');
     expect(html).not.toContain('data-testid="reg-explanation"');
     expect(html).toMatch(/disabled=""[^>]*data-testid="signal-insulinDominant"/);
-    expect(html).toContain('아직 비교하지 않음');
+    expect(html).toContain('아직 비교하기 전이에요');
   });
   it.each([false, true])('Reveal never mounts an explanation until explicitly opened (gate %s)', gate => {
     expect(renderToStaticMarkup(<Reveal gate={gate} gateMessage="관찰하세요">SECRET_EXPLANATION</Reveal>)).not.toContain('SECRET_EXPLANATION');

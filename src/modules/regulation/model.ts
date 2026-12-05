@@ -55,7 +55,7 @@ export function regulationReducer(state: LabState, action: Action): LabState {
 }
 
 export function stepDescription(result: RegulationResult | null, step: number): string {
-  if (!result) return '아직 비교하지 않음. 예측을 확정한 뒤 호르몬 신호를 보내세요.';
+  if (!result) return '예측을 확정한 뒤 호르몬 신호를 보내면 결과를 비교할 수 있어요.';
   return [
     '',
     result.phosphorylated ? '글루카곤 수용체 → Gs → adenylyl cyclase → cAMP 증가 → PKA 활성화.' : '인슐린 수용체 신호 이후의 세부 전달은 요약합니다. 단일 phosphatase 경로로 고정하지 않습니다.',

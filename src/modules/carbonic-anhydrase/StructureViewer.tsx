@@ -22,7 +22,7 @@ function webglSupported(): boolean {
 
 const WebglError = () => (
   <p role="alert" className="webgl-error">
-    3D 화면을 시작하지 못했습니다. WebGL을 지원하는 브라우저에서 하드웨어 가속을 켜고 새로고침해 주세요.
+    3D 화면을 열지 못했어요. 브라우저에서 그래픽 가속을 켠 뒤 다시 열어 주세요.
   </p>
 );
 

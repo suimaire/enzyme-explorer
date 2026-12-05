@@ -12,7 +12,7 @@ export function RegulatorySite({result, revealed}: {result: RegulationResult | n
 export function Pathway({result, step, clamped, onCompare}: {result: RegulationResult | null; step: number; clamped: boolean; onCompare: (trigger: HTMLButtonElement) => void}) {
   return <div className="reg-pathway" data-testid="reg-pathway">
     <div className={`reg-signal-chain ${step === 1 ? 'reg-current' : ''}`}>
-      {result ? result.phosphorylated ? <><strong>글루카곤 수용체</strong><span>→ Gs → adenylyl cyclase</span><span>→ cAMP ↑ → <b>PKA</b></span></> : <><strong>인슐린 수용체 신호</strong><span>→ 세부 신호전달 요약</span><span>→ 순탈인산화가 우세한 조절 상태</span></> : <><strong>아직 비교하지 않음</strong><span>호르몬 신호를 보내면 여기에 경로가 나타납니다.</span></>}
+      {result ? result.phosphorylated ? <><strong>글루카곤 수용체</strong><span>→ Gs → adenylyl cyclase</span><span>→ cAMP ↑ → <b>PKA</b></span></> : <><strong>인슐린 수용체 신호</strong><span>→ 세부 신호전달 요약</span><span>→ 순탈인산화가 우세한 조절 상태</span></> : <><strong>아직 비교하기 전이에요</strong><span>호르몬 신호를 보내면 여기서 경로를 볼 수 있어요.</span></>}
     </div>
     <div className="reg-connect" aria-hidden="true">↓</div>
     <div className={`reg-polypeptide ${step === 2 || step === 3 ? 'reg-current' : ''}`} data-testid="one-polypeptide">
@@ -78,7 +78,7 @@ export function Results({result, step, clamped}: {result: RegulationResult | nul
       <div className="reg-outcome"><span>해당과정</span><strong>{result.glycolysis}</strong></div>
       <div className="reg-outcome"><span>포도당신생</span><strong>{result.gluconeogenesis}</strong></div>
       <p className="small">F-2,6-BP는 조절 신호로 작용하며, 이 조절 표시에서 소모되지 않습니다.</p>
-    </div> : <div className="reg-result-pending" data-testid="reg-results-pending"><span aria-hidden="true">⇢</span><strong>{result ? '5단계에서 확인' : '아직 비교하지 않음'}</strong><p>하위 효소와 대사 조절 방향이 여기에 연결됩니다.</p></div>}
+    </div> : <div className="reg-result-pending" data-testid="reg-results-pending"><span aria-hidden="true">⇢</span><strong>{result ? '5단계에서 확인' : '아직 비교하기 전이에요'}</strong><p>여기서 하위 효소와 대사 조절 방향을 볼 수 있어요.</p></div>}
     <p className="reg-scope">{SCOPE_NOTE}</p>
   </aside>;
 }

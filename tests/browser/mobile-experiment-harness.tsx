@@ -77,13 +77,13 @@ async function runChecks() {
   await jump('예측으로 이동 ↓', 'energy-prediction');
   await predict('opening-question', 'no');
   assert(![...document.querySelectorAll('button')].some(b => b.textContent === '예측으로 이동 ↓') && testId('catalyst-prerequisite-complete'), '01 prerequisite becomes completion');
-  await jump('촉매 조작으로 돌아가기 ↑', 'energy-catalyst');
+  await jump('효소 설정으로 돌아가기 ↑', 'energy-catalyst');
   await button('있음'); await slider('product-energy', 30); await slider('barrier-top', 55); await slider('barrier-lowering', 20);
   for (const suffix of ['delta-g', 'forward', 'reverse']) {
     assert(testId(`compact-${suffix}`).textContent === testId(`readout-${suffix}`).textContent, `01 compact ${suffix} equals full observation`);
   }
   assert(document.querySelectorAll('[data-testid="product-energy"]').length === 1, '01 single product slider');
-  await jump('그래프에서 확인 ↓', 'energy-graph'); await jump('조작으로 돌아가기 ↑', 'energy-controls');
+  await jump('그래프에서 확인 ↓', 'energy-graph'); await jump('에너지 설정으로 돌아가기 ↑', 'energy-controls');
   await jump('관찰과 질문으로 이동 ↓', 'energy-prediction');
   for (const [id, choice] of [['q-delta-g', 'no'], ['q-barrier', 'both'], ['q-rate', 'both'], ['q-equilibrium', 'no']]) await predict(id, choice);
   await click('energy-explanation-button'); assert(testId('energy-explanation'), '01 explanation reached');

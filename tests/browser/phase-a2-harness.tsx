@@ -104,9 +104,9 @@ async function runChecks() {
   assert(testId('mm-plot').dataset.axisMax === '115.000' && !testId('axis-rescale-note'), 'UX-004 no expansion message when the curve fits the reserved range');
 
   await click('reset-module');
-  assert(testId('virtual-measurement-note').textContent?.includes('모델 계산 기반 가상 측정')
-    && testId('virtual-measurement-note').textContent?.includes('무작위 측정 오차 없이')
-    && testId('virtual-measurement-note').textContent?.includes('동일 조건은 1개 측정점'), 'UX-005 origin/no-noise/one-condition note is always near controls');
+  assert(testId('virtual-measurement-note').textContent?.includes('모형으로 계산한 가상 측정값')
+    && testId('virtual-measurement-note').textContent?.includes('무작위 측정 오차는 없어요')
+    && testId('virtual-measurement-note').textContent?.includes('같은 조건에서 여러 번 측정해도 점은 1개만 남아요'), 'UX-005 origin/no-noise/one-condition note is always near controls');
   await predict('q-linear', 'slows'); await measure50();
   assert(session.get('kinetics', 'assays').length === 1 && testId('measured-v0').textContent?.includes('40.0'), 'UX-005 first 50 µM records the unchanged analytical model value 40.0');
   assert(!testId('measurement-status').textContent, 'UX-005 first measurement has no duplicate message');
